@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arte-pintura-01",
+    "titulo": "Ejemplo de Libro de Pintura",
+    "autor": "Autor de Ejemplo",
+    "seccion": "arte",
+    "subseccion": "Pintura y Dibujo",
+    "portada": "portadas/ejemplo-1.jpg",
+    "tipo": "mediafire",
+    "enlace": "https://www.mediafire.com/",
+    "descripcion": "Reseña breve del libro o notas sobre la edición."
+  },
+  {
+    "id": "arte-escultura-01",
+    "titulo": "Ejemplo de Escultura y Técnicas Mixtas",
+    "autor": "Otro Autor",
+    "seccion": "arte",
+    "subseccion": "Escultura y Técnicas Mixtas",
+    "portada": "portadas/ejemplo-2.jpg",
+    "tipo": "mediafire",
+    "enlace": "https://www.mediafire.com/",
+    "descripcion": "Notas o comentarios sobre esta obra."
+  },
+  {
+    "id": "arte-animacion-01",
+    "titulo": "Apuntes de Animación",
+    "autor": "KZatan Autórnimo",
+    "seccion": "arte",
+    "subseccion": "Animación",
+    "portada": "portadas/ejemplo-3.jpg",
+    "tipo": "propio",
+    "enlace": "#",
+    "descripcion": "Texto propio guardado directamente en la biblioteca."
+  }
+]
