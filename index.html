@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca — Arte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Biblioteca</h1>
+    <p class="subtitulo">Archivo de Arte</p>
+    <input type="search" id="buscador" placeholder="Buscar por título, autor o subsección...">
+  </header>
+
+  <nav id="filtros"></nav>
+
+  <main>
+    <section class="seccion-carrusel">
+      <h2>Arte</h2>
+      <div class="carrusel-contenedor">
+        <button class="btn-carrusel" id="prev" aria-label="Anterior">&#10094;</button>
+        <div class="carrusel" id="carrusel-arte"></div>
+        <button class="btn-carrusel" id="next" aria-label="Siguiente">&#10095;</button>
+      </div>
+    </section>
+
+    <section id="ficha-libro" class="oculto">
+      <button id="cerrar-ficha">← Cerrar ficha</button>
+      <div class="ficha-contenido">
+        <a id="ficha-link-img" href="#" target="_blank" rel="noopener">
+          <img id="ficha-portada" src="" alt="">
+        </a>
+        <div class="ficha-datos">
+          <span id="ficha-subseccion" class="etiqueta"></span>
+          <h3 id="ficha-titulo"></h3>
+          <p id="ficha-autor" class="autor"></p>
+          <p id="ficha-descripcion"></p>
+          <a id="ficha-boton" href="#" target="_blank" rel="noopener">Abrir / Descargar</a>
+        </div>
+      </div>
+
+      <div id="comentarios">
+        <h4>Comentarios</h4>
+        <div id="giscus-contenedor"></div>
+      </div>
+    </section>
+  </main>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
