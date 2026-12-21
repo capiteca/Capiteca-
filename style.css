@@ -1,0 +1,221 @@
+:root {
+  --fondo: #111111;
+  --tarjeta: #1c1c1c;
+  --texto: #e8e6e3;
+  --gris: #9a9a9a;
+  --acento: #b33a3a;
+  --borde: #2e2e2e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.subtitulo {
+  color: var(--gris);
+  margin-bottom: 16px;
+}
+
+#buscador {
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 14px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  font-size: 1rem;
+  border-radius: 4px;
+}
+
+#filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+#filtros button {
+  background: var(--tarjeta);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  padding: 6px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+#filtros button.activo {
+  background: var(--acento);
+  border-color: var(--acento);
+}
+
+.seccion-carrusel h2 {
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 6px;
+}
+
+.carrusel-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carrusel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 0;
+  flex: 1;
+}
+
+.btn-carrusel {
+  background: var(--tarjeta);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  width: 38px;
+  height: 60px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  border-radius: 4px;
+}
+
+.libro-card {
+  min-width: 170px;
+  max-width: 170px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.libro-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #2a2a2a;
+  display: block;
+}
+
+.libro-card h3 {
+  font-size: 0.95rem;
+}
+
+.libro-card .autor {
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.libro-card button {
+  margin-top: auto;
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  padding: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.libro-card button:hover {
+  border-color: var(--acento);
+}
+
+.oculto {
+  display: none;
+}
+
+#ficha-libro {
+  margin-top: 32px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  padding: 20px;
+  border-radius: 4px;
+}
+
+#cerrar-ficha {
+  background: transparent;
+  color: var(--gris);
+  border: none;
+  cursor: pointer;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.ficha-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+#ficha-portada {
+  width: 220px;
+  max-height: 320px;
+  object-fit: cover;
+  border: 1px solid var(--borde);
+}
+
+.ficha-datos {
+  flex: 1;
+  min-width: 240px;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--gris);
+  border: 1px solid var(--borde);
+  padding: 2px 8px;
+  margin-bottom: 8px;
+}
+
+#ficha-boton {
+  display: inline-block;
+  margin-top: 14px;
+  background: var(--acento);
+  color: var(--texto);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+
+#comentarios {
+  margin-top: 28px;
+  border-top: 1px solid var(--borde);
+  padding-top: 16px;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--gris);
+}
