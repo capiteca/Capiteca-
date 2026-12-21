@@ -1,13 +1,13 @@
 [
   {
     "id": "arte-pintura-01",
-    "titulo": "Ejemplo de Libro de Pintura",
-    "autor": "Autor de Ejemplo",
+    "titulo": "Dibujo de cabeza y manos",
+    "autor": "Andrew Loomis",
     "seccion": "arte",
     "subseccion": "Pintura y Dibujo",
-    "portada": "portadas/ejemplo-1.jpg",
-    "tipo": "mediafire",
-    "enlace": "https://www.mediafire.com/",
+    "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaxrKOCbwCtv4RpqP31xYA49Am2DLyiXPgLsQtBRXlkZBdEm9NtgtuxbRK&s=10",
+    "tipo": "Link",
+    "enlace": "https://oscarcerrato.wordpress.com/wp-content/uploads/2014/11/aaa-andrew-loomis-dibujo-de-cabeza-y-manos-espac3b1ol.pdf",
     "descripcion": "Reseña breve del libro o notas sobre la edición."
   },
   {
