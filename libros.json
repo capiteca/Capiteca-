@@ -10,6 +10,17 @@
     "enlace": "https://oscarcerrato.wordpress.com/wp-content/uploads/2014/11/aaa-andrew-loomis-dibujo-de-cabeza-y-manos-espac3b1ol.pdf",
     "descripcion": "Reseña breve del libro o notas sobre la edición."
   },
+ {
+    "id": "arte-pintura-01",
+    "titulo": "Drawing the head and hands",
+    "autor": "Andrew Loomis",
+    "seccion": "arte",
+    "subseccion": "Pintura y Dibujo",
+    "portada": "https://imgv2-2-f.scribdassets.com/img/document/250911337/original/4bc3fdd087/1?v=1",
+    "tipo": "Link",
+    "enlace": "https://dn790003.ca.archive.org/0/items/andrew-loomis-drawing-the-head-hands/andrew-loomis-drawing-the-head-hands.pdf",
+    "descripcion": "Reseña breve del libro o notas sobre la edición."
+  },
   {
     "id": "arte-escultura-01",
     "titulo": "Ejemplo de Escultura y Técnicas Mixtas",
