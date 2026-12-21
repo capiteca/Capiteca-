@@ -45,13 +45,13 @@
   },
   {
     "id": "arte-animacion-01",
-    "titulo": "Apuntes de Animación",
-    "autor": "hddhd",
+    "titulo": "Kit de supervivencia del animador",
+    "autor": "Richard Williams",
     "seccion": "arte",
     "subseccion": "Animación",
-    "portada": "portadas/ejemplo-3.jpg",
-    "tipo": "propio",
-    "enlace": "#",
-    "descripcion": "Texto propio guardado directamente en la biblioteca."
+    "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9jYOrUQUSXQKBBcb3CqJdcbnUWz39iZvRWEmE7OjuLQdMiQbd7BO_G30&s=10",
+    "tipo": "Link",
+    "enlace": "https://bibliocecifi.wordpress.com/wp-content/uploads/2017/05/the-animators-survival-kit-richard-williams.pdf",
+    "descripcion": "Texto introductorio para tener bases técnicas."
   }
 ]
