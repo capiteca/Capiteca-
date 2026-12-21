@@ -8,7 +8,7 @@
     "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaxrKOCbwCtv4RpqP31xYA49Am2DLyiXPgLsQtBRXlkZBdEm9NtgtuxbRK&s=10",
     "tipo": "Link",
     "enlace": "https://oscarcerrato.wordpress.com/wp-content/uploads/2014/11/aaa-andrew-loomis-dibujo-de-cabeza-y-manos-espac3b1ol.pdf",
-    "descripcion": "Reseña breve del libro o notas sobre la edición."
+    "descripcion": "Libro introductorio para el dibujo figurativo."
   },
  {
     "id": "arte-pintura-01",
@@ -19,7 +19,18 @@
     "portada": "https://imgv2-2-f.scribdassets.com/img/document/250911337/original/4bc3fdd087/1?v=1",
     "tipo": "Link",
     "enlace": "https://dn790003.ca.archive.org/0/items/andrew-loomis-drawing-the-head-hands/andrew-loomis-drawing-the-head-hands.pdf",
-    "descripcion": "Reseña breve del libro o notas sobre la edición."
+    "descripcion": "Book."
+  },
+  {
+    "id": "arte-pintura-01",
+    "titulo": "Dibujo tridimensional",
+    "autor": "Andrew Loomis",
+    "seccion": "arte",
+    "subseccion": "Pintura y dibujo",
+    "portada": "https://0.academia-photos.com/attachment_thumbnails/89178381/mini_magick20220801-1-o1c0km.png?1659365880",
+    "tipo": "Link",
+    "enlace": "https://oscarcerrato.wordpress.com/wp-content/uploads/2014/11/aaa-andrew-loomis-dibujo-tridimensional-espac3b1ol.pdf",
+    "descripcion": "Libro introductorio para el dibujo."
   },
   {
     "id": "arte-escultura-01",
