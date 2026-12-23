@@ -25,7 +25,7 @@ body {
 
 header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 header h1 {
@@ -37,6 +37,35 @@ header h1 {
 .subtitulo {
   color: var(--gris);
   margin-bottom: 16px;
+}
+
+.nav-principal {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 16px;
+}
+
+.tab-btn {
+  background: var(--tarjeta);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  padding: 8px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.tab-btn.activo {
+  background: var(--acento);
+  border-color: var(--acento);
+}
+
+.buscador-wrap {
+  text-align: center;
+  margin-bottom: 18px;
 }
 
 #buscador {
@@ -73,10 +102,16 @@ header h1 {
   border-color: var(--acento);
 }
 
-.seccion-carrusel h2 {
+.seccion-carrusel h2,
+#vista-recomendaciones h2 {
   margin-bottom: 12px;
   border-bottom: 1px solid var(--borde);
   padding-bottom: 6px;
+}
+
+.subtitulo-seccion {
+  color: var(--gris);
+  margin-bottom: 20px;
 }
 
 .carrusel-contenedor {
@@ -149,6 +184,75 @@ header h1 {
   border-color: var(--acento);
 }
 
+.lista-articulos {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.articulo-card {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 28px;
+}
+
+.articulo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.articulo-card h3 {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.articulo-autor {
+  color: var(--gris);
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.articulo-portada-wrap {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.articulo-card img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--borde);
+  background: #2a2a2a;
+  display: block;
+}
+
+.articulo-cuerpo p {
+  margin-bottom: 14px;
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.articulo-link {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--acento);
+  color: var(--texto);
+  text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-size: 0.92rem;
+}
+
 .oculto {
   display: none;
 }
@@ -190,11 +294,12 @@ header h1 {
 
 .etiqueta {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--gris);
   border: 1px solid var(--borde);
   padding: 2px 8px;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  align-self: flex-start;
 }
 
 #ficha-boton {
