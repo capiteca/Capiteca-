@@ -3,50 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Biblioteca — Arte</title>
+  <title>Biblioteca</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>Biblioteca</h1>
-    <p class="subtitulo">Archivo de Arte</p>
-    <input type="search" id="buscador" placeholder="Buscar por título, autor o subsección...">
+    <p class="subtitulo">Archivo y recomendaciones</p>
+    <nav class="nav-principal">
+      <button class="tab-btn activo" data-vista="vista-libros">Libros</button>
+      <button class="tab-btn" data-vista="vista-recomendaciones">Recomendaciones</button>
+    </nav>
   </header>
 
-  <nav id="filtros"></nav>
-
   <main>
-    <section class="seccion-carrusel">
-      <h2>Arte</h2>
-      <div class="carrusel-contenedor">
-        <button class="btn-carrusel" id="prev" aria-label="Anterior">&#10094;</button>
-        <div class="carrusel" id="carrusel-arte"></div>
-        <button class="btn-carrusel" id="next" aria-label="Siguiente">&#10095;</button>
+    <!-- PÁGINA 1: LIBROS -->
+    <section id="vista-libros" class="vista activa">
+      <div class="buscador-wrap">
+        <input type="search" id="buscador" placeholder="Buscar por título, autor o subsección...">
       </div>
+
+      <nav id="filtros"></nav>
+
+      <section class="seccion-carrusel">
+        <h2>Arte</h2>
+        <div class="carrusel-contenedor">
+          <button class="btn-carrusel" id="prev" aria-label="Anterior">&#10094;</button>
+          <div class="carrusel" id="carrusel-arte"></div>
+          <button class="btn-carrusel" id="next" aria-label="Siguiente">&#10095;</button>
+        </div>
+      </section>
+
+      <section id="ficha-libro" class="oculto">
+        <button id="cerrar-ficha">← Cerrar ficha</button>
+        <div class="ficha-contenido">
+          <a id="ficha-link-img" href="#" target="_blank" rel="noopener">
+            <img id="ficha-portada" src="" alt="">
+          </a>
+          <div class="ficha-datos">
+            <span id="ficha-subseccion" class="etiqueta"></span>
+            <h3 id="ficha-titulo"></h3>
+            <p id="ficha-autor" class="autor"></p>
+            <p id="ficha-descripcion"></p>
+            <a id="ficha-boton" href="#" target="_blank" rel="noopener">Abrir / Descargar</a>
+          </div>
+        </div>
+
+        <div id="comentarios">
+          <h4>Comentarios</h4>
+          <div id="giscus-contenedor"></div>
+        </div>
+      </section>
     </section>
 
-    <section id="ficha-libro" class="oculto">
-      <button id="cerrar-ficha">← Cerrar ficha</button>
-      <div class="ficha-contenido">
-        <a id="ficha-link-img" href="#" target="_blank" rel="noopener">
-          <img id="ficha-portada" src="" alt="">
-        </a>
-        <div class="ficha-datos">
-          <span id="ficha-subseccion" class="etiqueta"></span>
-          <h3 id="ficha-titulo"></h3>
-          <p id="ficha-autor" class="autor"></p>
-          <p id="ficha-descripcion"></p>
-          <a id="ficha-boton" href="#" target="_blank" rel="noopener">Abrir / Descargar</a>
-        </div>
-      </div>
-
-      <div id="comentarios">
-        <h4>Comentarios</h4>
-        <div id="giscus-contenedor"></div>
-      </div>
+    <!-- PÁGINA 2: RECOMENDACIONES (ARTÍCULOS) -->
+    <section id="vista-recomendaciones" class="vista oculto">
+      <h2>Recomendaciones</h2>
+      <p class="subtitulo-seccion">Artículos, reseñas y notas de lectura.</p>
+      <div id="lista-recomendaciones" class="lista-articulos"></div>
     </section>
   </main>
 
+  <footer>
+    <p>Archivo personal de referencia. Si eres titular de derechos y deseas retirar un enlace, contáctame para bajarlo de inmediato.</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>
