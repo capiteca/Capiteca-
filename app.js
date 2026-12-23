@@ -28,19 +28,22 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 
 // Cargar libros
 fetch("libros.json")
-  .then(res => res.json())
+  .then(res => {
+    if (!res.ok) throw new Error("No se pudo cargar libros.json");
+    return res.json();
+  })
   .then(datos => {
-    todosLosLibros = datos.filter(l => l.seccion.toLowerCase() === "arte");
+    const lista = Array.isArray(datos) ? datos : [];
+    const filtradosPorSeccion = lista.filter(
+      l => !l.seccion || String(l.seccion).toLowerCase() === "arte"
+    );
+    todosLosLibros = filtradosPorSeccion.length > 0 ? filtradosPorSeccion : lista;
     crearFiltros();
     renderizarLibros();
-  });
-
-// Cargar recomendaciones
-fetch("recomendaciones.json")
-  .then(res => res.json())
-  .then(recs => renderizarRecomendaciones(recs))
-  .catch(() => {
-    listaRecs.innerHTML = "<p>Aún no hay artículos cargados.</p>";
+  })
+  .catch(err => {
+    console.error(err);
+    carrusel.innerHTML = "<p>Error al cargar libros.json. Revisa su formato.</p>";
   });
 
 function crearFiltros() {
