@@ -6,6 +6,8 @@ const buscador = document.getElementById("buscador");
 const filtros = document.getElementById("filtros");
 const ficha = document.getElementById("ficha-libro");
 const listaRecs = document.getElementById("lista-recomendaciones");
+const subtituloRecs = document.querySelector("#vista-recomendaciones .subtitulo-seccion");
+const lectorArticulo = document.getElementById("lector-articulo");
 
 // Cambio de página interna (Libros / Recomendaciones)
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -103,6 +105,18 @@ function renderizarLibros() {
   });
 }
 
+function obtenerParrafos(rec) {
+  if (Array.isArray(rec.parrafos)) return rec.parrafos;
+  if (rec.nota) return [rec.nota];
+  return [];
+}
+
+function tieneEnlaceValido(enlace) {
+  if (!enlace) return false;
+  const limpio = enlace.trim();
+  return limpio !== "" && limpio !== "#";
+}
+
 function renderizarRecomendaciones(recs) {
   listaRecs.innerHTML = "";
   if (!recs || recs.length === 0) {
@@ -111,36 +125,76 @@ function renderizarRecomendaciones(recs) {
   }
 
   recs.forEach(rec => {
-    const parrafos = Array.isArray(rec.parrafos)
-      ? rec.parrafos
-      : rec.nota
-        ? [rec.nota]
-        : [];
-
-    const htmlParrafos = parrafos.map(p => `<p>${p}</p>`).join("");
-    const fechaHtml = rec.fecha ? `<span>${rec.fecha}</span>` : "";
+    const parrafos = obtenerParrafos(rec);
+    const extracto = rec.resumen || parrafos[0] || "";
     const portadaHtml = rec.portada
-      ? `<a class="articulo-portada-wrap" href="${rec.enlace}" target="_blank" rel="noopener">
-           <img src="${rec.portada}" alt="${rec.titulo}">
-         </a>`
+      ? `<img class="previa-thumb" src="${rec.portada}" alt="${rec.titulo}">`
       : "";
 
-    const art = document.createElement("article");
-    art.className = "articulo-card";
-    art.innerHTML = `
-      <div class="articulo-meta">
-        <span class="etiqueta">${rec.etiqueta || "Artículo"}</span>
-        ${fechaHtml}
-      </div>
-      <h3>${rec.titulo}</h3>
-      <p class="articulo-autor">${rec.autor || ""}</p>
+    const card = document.createElement("article");
+    card.className = "previa-card";
+    card.innerHTML = `
       ${portadaHtml}
-      <div class="articulo-cuerpo">${htmlParrafos}</div>
-      <a class="articulo-link" href="${rec.enlace}" target="_blank" rel="noopener">Abrir enlace</a>
+      <span class="etiqueta">${rec.etiqueta || "Artículo"}</span>
+      <h3>${rec.titulo}</h3>
+      <p class="previa-autor">${rec.autor || ""}</p>
+      <p class="previa-extracto">${extracto}</p>
+      <button type="button" class="btn-leer-articulo">Leer artículo</button>
     `;
-    listaRecs.appendChild(art);
+    card.querySelector(".btn-leer-articulo").addEventListener("click", () => abrirArticulo(rec));
+    listaRecs.appendChild(card);
   });
 }
+
+function abrirArticulo(rec) {
+  const parrafos = obtenerParrafos(rec);
+  document.getElementById("art-etiqueta").textContent = rec.etiqueta || "Artículo";
+  document.getElementById("art-fecha").textContent = rec.fecha || "";
+  document.getElementById("art-titulo").textContent = rec.titulo;
+  document.getElementById("art-autor").textContent = rec.autor || "";
+
+  const portadaLink = document.getElementById("art-portada-link");
+  const portadaImg = document.getElementById("art-portada");
+  const enlaceBtn = document.getElementById("art-enlace");
+  const enlaceOk = tieneEnlaceValido(rec.enlace);
+
+  if (rec.portada) {
+    portadaImg.src = rec.portada;
+    portadaImg.alt = rec.titulo;
+    portadaLink.classList.remove("oculto");
+    if (enlaceOk) {
+      portadaLink.href = rec.enlace;
+      portadaLink.removeAttribute("aria-disabled");
+    } else {
+      portadaLink.removeAttribute("href");
+      portadaLink.setAttribute("aria-disabled", "true");
+    }
+  } else {
+    portadaLink.classList.add("oculto");
+  }
+
+  const cuerpo = document.getElementById("art-cuerpo");
+  cuerpo.innerHTML = parrafos.map(p => `<p>${p}</p>`).join("");
+
+  if (enlaceOk) {
+    enlaceBtn.href = rec.enlace;
+    enlaceBtn.classList.remove("oculto");
+  } else {
+    enlaceBtn.removeAttribute("href");
+    enlaceBtn.classList.add("oculto");
+  }
+
+  listaRecs.classList.add("oculto");
+  subtituloRecs.classList.add("oculto");
+  lectorArticulo.classList.remove("oculto");
+  lectorArticulo.scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("cerrar-articulo").addEventListener("click", () => {
+  lectorArticulo.classList.add("oculto");
+  listaRecs.classList.remove("oculto");
+  subtituloRecs.classList.remove("oculto");
+});
 
 function abrirFicha(libro) {
   document.getElementById("ficha-subseccion").textContent = libro.subseccion;
