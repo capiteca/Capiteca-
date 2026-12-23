@@ -35,7 +35,7 @@
       </section>
 
       <section id="ficha-libro" class="oculto">
-        <button id="cerrar-ficha">← Cerrar ficha</button>
+        <button id="cerrar-ficha" type="button">← Cerrar ficha</button>
         <div class="ficha-contenido">
           <a id="ficha-link-img" href="#" target="_blank" rel="noopener">
             <img id="ficha-portada" src="" alt="">
@@ -56,15 +56,28 @@
       </section>
     </section>
 
-    <!-- PÁGINA 2: RECOMENDACIONES (ARTÍCULOS) -->
+    <!-- PÁGINA 2: RECOMENDACIONES (VISTA PREVIA -> ARTÍCULO COMPLETO) -->
     <section id="vista-recomendaciones" class="vista oculto">
       <h2>Recomendaciones</h2>
-      <p class="subtitulo-seccion">Artículos, reseñas y notas de lectura.</p>
-      <div id="lista-recomendaciones" class="lista-articulos"></div>
+      <p class="subtitulo-seccion">Selecciona una vista previa para leer el artículo completo.</p>
+      <div id="lista-recomendaciones" class="grid-previas"></div>
+
+      <article id="lector-articulo" class="articulo-completo oculto">
+        <button id="cerrar-articulo" type="button">← Volver a las vistas previas</button>
+        <div class="articulo-meta">
+          <span id="art-etiqueta" class="etiqueta"></span>
+          <span id="art-fecha"></span>
+        </div>
+        <h3 id="art-titulo"></h3>
+        <p id="art-autor" class="articulo-autor"></p>
+        <a id="art-portada-link" class="articulo-portada-wrap" href="#" target="_blank" rel="noopener">
+          <img id="art-portada" src="" alt="">
+        </a>
+        <div id="art-cuerpo" class="articulo-cuerpo"></div>
+        <a id="art-enlace" class="articulo-link oculto" href="#" target="_blank" rel="noopener">Abrir enlace externo</a>
+      </article>
     </section>
   </main>
-
-
   <script src="app.js"></script>
 </body>
 </html>
