@@ -72,23 +72,22 @@ function crearFiltros() {
 }
 
 function renderizarLibros() {
-  const q = buscador.value.toLowerCase().trim();
-  const subActivaNorm = subseccionActiva.toLowerCase();
+  const q = (buscador.value || "").toLowerCase().trim();
+  const subActivaNorm = String(subseccionActiva || "Todas").toLowerCase();
 
   const filtrados = todosLosLibros.filter(libro => {
-    const coincideSub =
-      subseccionActiva === "Todas" ||
-      libro.subseccion.trim().toLowerCase() === subActivaNorm;
-    const coincideTexto =
-      libro.titulo.toLowerCase().includes(q) ||
-      libro.autor.toLowerCase().includes(q) ||
-      libro.subseccion.toLowerCase().includes(q);
+    const subLibro = String(libro.subseccion || "General").trim().toLowerCase();
+    const titulo = String(libro.titulo || "").toLowerCase();
+    const autor = String(libro.autor || "").toLowerCase();
+
+    const coincideSub = subActivaNorm === "todas" || subLibro === subActivaNorm;
+    const coincideTexto = !q || titulo.includes(q) || autor.includes(q) || subLibro.includes(q);
     return coincideSub && coincideTexto;
   });
 
   carrusel.innerHTML = "";
   if (filtrados.length === 0) {
-    carrusel.innerHTML = "<p>No se encontraron libros con ese criterio.</p>";
+    carrusel.innerHTML = `<p>${todosLosLibros.length === 0 ? "No hay libros cargados." : "No se encontraron libros con ese criterio."}</p>`;
     return;
   }
 
@@ -96,12 +95,12 @@ function renderizarLibros() {
     const card = document.createElement("article");
     card.className = "libro-card";
     card.innerHTML = `
-      <a href="${libro.enlace}" target="_blank" rel="noopener">
-        <img src="${libro.portada}" alt="${libro.titulo}">
+      <a href="${libro.enlace || "#"}" target="_blank" rel="noopener">
+        <img src="${libro.portada || ""}" alt="${libro.titulo || "Portada"}">
       </a>
-      <h3>${libro.titulo}</h3>
-      <p class="autor">${libro.autor}</p>
-      <button data-id="${libro.id}">Ver ficha y comentarios</button>
+      <h3>${libro.titulo || "Sin título"}</h3>
+      <p class="autor">${libro.autor || "Autor desconocido"}</p>
+      <button type="button" data-id="${libro.id || ""}">Ver ficha y comentarios</button>
     `;
     card.querySelector("button").addEventListener("click", () => abrirFicha(libro));
     carrusel.appendChild(card);
