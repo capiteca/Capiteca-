@@ -5,17 +5,52 @@ const carrusel = document.getElementById("carrusel-arte");
 const buscador = document.getElementById("buscador");
 const filtros = document.getElementById("filtros");
 const ficha = document.getElementById("ficha-libro");
+const listaRecs = document.getElementById("lista-recomendaciones");
 
+// Cambio de página interna (Libros / Recomendaciones)
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activo"));
+    btn.classList.add("activo");
+
+    const destino = btn.dataset.vista;
+    document.querySelectorAll(".vista").forEach(v => {
+      if (v.id === destino) {
+        v.classList.remove("oculto");
+      } else {
+        v.classList.add("oculto");
+      }
+    });
+  });
+});
+
+// Cargar libros
 fetch("libros.json")
   .then(res => res.json())
   .then(datos => {
-    todosLosLibros = datos.filter(l => l.seccion === "arte");
+    todosLosLibros = datos.filter(l => l.seccion.toLowerCase() === "arte");
     crearFiltros();
     renderizarLibros();
   });
 
+// Cargar recomendaciones
+fetch("recomendaciones.json")
+  .then(res => res.json())
+  .then(recs => renderizarRecomendaciones(recs))
+  .catch(() => {
+    listaRecs.innerHTML = "<p>Aún no hay artículos cargados.</p>";
+  });
+
 function crearFiltros() {
-  const subs = ["Todas", ...new Set(todosLosLibros.map(l => l.subseccion))];
+  const mapaSubs = new Map();
+  todosLosLibros.forEach(l => {
+    const clave = l.subseccion.trim().toLowerCase();
+    if (!mapaSubs.has(clave)) {
+      mapaSubs.set(clave, l.subseccion.trim());
+    }
+  });
+
+  const subs = ["Todas", ...mapaSubs.values()];
   filtros.innerHTML = "";
   subs.forEach(sub => {
     const btn = document.createElement("button");
@@ -33,8 +68,12 @@ function crearFiltros() {
 
 function renderizarLibros() {
   const q = buscador.value.toLowerCase().trim();
+  const subActivaNorm = subseccionActiva.toLowerCase();
+
   const filtrados = todosLosLibros.filter(libro => {
-    const coincideSub = subseccionActiva === "Todas" || libro.subseccion === subseccionActiva;
+    const coincideSub =
+      subseccionActiva === "Todas" ||
+      libro.subseccion.trim().toLowerCase() === subActivaNorm;
     const coincideTexto =
       libro.titulo.toLowerCase().includes(q) ||
       libro.autor.toLowerCase().includes(q) ||
@@ -61,6 +100,45 @@ function renderizarLibros() {
     `;
     card.querySelector("button").addEventListener("click", () => abrirFicha(libro));
     carrusel.appendChild(card);
+  });
+}
+
+function renderizarRecomendaciones(recs) {
+  listaRecs.innerHTML = "";
+  if (!recs || recs.length === 0) {
+    listaRecs.innerHTML = "<p>Aún no hay artículos cargados.</p>";
+    return;
+  }
+
+  recs.forEach(rec => {
+    const parrafos = Array.isArray(rec.parrafos)
+      ? rec.parrafos
+      : rec.nota
+        ? [rec.nota]
+        : [];
+
+    const htmlParrafos = parrafos.map(p => `<p>${p}</p>`).join("");
+    const fechaHtml = rec.fecha ? `<span>${rec.fecha}</span>` : "";
+    const portadaHtml = rec.portada
+      ? `<a class="articulo-portada-wrap" href="${rec.enlace}" target="_blank" rel="noopener">
+           <img src="${rec.portada}" alt="${rec.titulo}">
+         </a>`
+      : "";
+
+    const art = document.createElement("article");
+    art.className = "articulo-card";
+    art.innerHTML = `
+      <div class="articulo-meta">
+        <span class="etiqueta">${rec.etiqueta || "Artículo"}</span>
+        ${fechaHtml}
+      </div>
+      <h3>${rec.titulo}</h3>
+      <p class="articulo-autor">${rec.autor || ""}</p>
+      ${portadaHtml}
+      <div class="articulo-cuerpo">${htmlParrafos}</div>
+      <a class="articulo-link" href="${rec.enlace}" target="_blank" rel="noopener">Abrir enlace</a>
+    `;
+    listaRecs.appendChild(art);
   });
 }
 
