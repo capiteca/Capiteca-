@@ -1,0 +1,15 @@
+[
+  {
+    "id": "art-01",
+    "titulo": "Título del artículo o recomendación",
+    "autor": "Autor de ejemplo",
+    "fecha": "2026",
+    "etiqueta": "Ensayo / Lectura",
+    "portada": "https://via.placeholder.com/640x360?text=Articulo",
+    "enlace": "#",
+    "parrafos": [
+      "Primer párrafo del artículo: contexto, edición o motivo por el que vale la pena revisarlo.",
+      "Segundo párrafo: detalles técnicos, puntos fuertes, advertencias o comparación con otras fuentes."
+    ]
+  }
+]
